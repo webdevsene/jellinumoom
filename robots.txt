@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /includes/
+Disallow: /uploads/
+Disallow: /config.php
+
+Sitemap: https://VOTRE-DOMAINE.com/sitemap.xml

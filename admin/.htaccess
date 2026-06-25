@@ -1,0 +1,14 @@
+# Sécurité admin — ajouter protection Basic Auth en plus du login PHP (optionnel)
+# Pour activer :
+# 1. Créer /home/uXXXX/.htpasswd via hPanel → Avancé → Protection par mot de passe
+# 2. Décommenter les 4 lignes suivantes en remplaçant le chemin
+#
+# AuthType Basic
+# AuthName "Espace Administration JLM"
+# AuthUserFile "/home/u123456789/.htpasswd"
+# Require valid-user
+
+# Bloquer fichiers sensibles
+<FilesMatch "^(auth|header|footer)\.php$">
+  Require all denied
+</FilesMatch>

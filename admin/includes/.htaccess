@@ -1,0 +1,5 @@
+# Protéger l'accès direct aux includes admin
+<FilesMatch "^(auth|header|footer)\.php$">
+  Order Allow,Deny
+  Deny from all
+</FilesMatch>
