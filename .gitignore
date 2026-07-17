@@ -9,7 +9,10 @@ node_modules/
 vendor/
 
 # Runtime / local data
+# mettre l'instruction pour ignorer le dossier uploads
 uploads/
+uploads/**
+/uploads/
 *.log
 *.cache
 *.tmp
@@ -23,11 +26,16 @@ Thumbs.db
 .vscode/
 .idea/
 .qodo/
+.qodo/**
 
 # Build artifacts
 /dist/
 /build/
 
-# Sql database files to ignore
+# mettre l'instruction pour ignorer les fichiers de base de données SQL
 *.sql
+database.sql
+jellinumoombd.sql
+migration_carte.sql
+update_admin_password.sql
 
