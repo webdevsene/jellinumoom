@@ -31,10 +31,41 @@ try {
     $stmt->execute([$ref, $anonyme ? null : ($nom ?: null), $telephone ?: null,
                     $montant, $mode_paiement, $message ?: null, $anonyme]);
 
+    $donId = $pdo->lastInsertId();
     $montantFormat = number_format($montant, 0, ',', ' ');
+
+    if ($mode_paiement === 'wave') {
+        if (!$telephone) {
+            throw new Exception('Le numéro de téléphone est requis pour le paiement Wave.');
+        }
+
+        $checkoutPayload = [
+            'amount' => (int) round($montant),
+            'currency' => WAVE_DEFAULT_CURRENCY,
+            'reference' => $ref,
+            'description' => "Don au Parti JëL Liñu Moom — ref $ref",
+            'success_url' => WAVE_PAYMENT_SUCCESS_URL . '&ref=' . urlencode($ref),
+            'cancel_url' => WAVE_PAYMENT_CANCEL_URL . '&ref=' . urlencode($ref),
+            'metadata' => ['don_reference' => $ref, 'don_id' => $donId],
+            'customer' => ['phone' => $telephone, 'name' => $nom ?: 'Donateur'],
+        ];
+
+        $session = waveCreateCheckoutSession($checkoutPayload);
+        $checkoutUrl = $session['url'] ?? $session['checkout_url'] ?? $session['payment_url'] ?? $session['data']['url'] ?? $session['data']['payment_url'] ?? null;
+        if (!$checkoutUrl) {
+            throw new Exception('Impossible de récupérer l\'URL de paiement Wave.');
+        }
+
+        header('Location: ' . $checkoutUrl);
+        exit;
+    }
+
     $_SESSION['don_success'] = "Merci pour votre don de <strong>$montantFormat FCFA</strong> ! Référence : <strong>$ref</strong>. Veuillez procéder au paiement en indiquant cette référence.";
 } catch (Exception $e) {
-    $_SESSION['don_error'] = 'Erreur lors de l\'enregistrement. Veuillez réessayer.';
+    if (!empty($pdo) && isset($donId) && $mode_paiement === 'wave') {
+        $pdo->prepare("DELETE FROM dons WHERE id=?")->execute([$donId]);
+    }
+    $_SESSION['don_error'] = $e->getMessage() ?: 'Erreur lors de l\'enregistrement. Veuillez réessayer.';
 }
 
 header('Location: ' . SITE_URL . '/don.php'); exit;

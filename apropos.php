@@ -17,7 +17,7 @@ include __DIR__ . '/includes/header.php';
     <div class="about-grid">
 
       <div class="about-img-wrap reveal">
-        <img src="<?= SITE_URL ?>/assets/img/tahirou_sarr.jpg"
+        <img src="<?= SITE_URL ?>/assets/img/tahirou_sarr.webp"
              alt="Tahirou Sarr" class="about-img"
              onerror="this.style.background='var(--green-100)'">
         <div class="about-img-accent">

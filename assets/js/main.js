@@ -115,6 +115,32 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  /* ── Payment label selection sync ── */
+  const payLabels = document.querySelectorAll('.pay-label');
+  if (payLabels.length) {
+    function updatePaySelection() {
+      payLabels.forEach(label => {
+        const input = label.querySelector('input.pay-option');
+        if (!input) return;
+        if (input.checked) label.classList.add('selected'); else label.classList.remove('selected');
+      });
+    }
+    payLabels.forEach(label => {
+      const input = label.querySelector('input.pay-option');
+      if (!input) return;
+      // clicking the label should check the input and update visuals
+      label.addEventListener('click', (e) => {
+        if (e.target.tagName.toLowerCase() === 'input') return;
+        input.checked = true;
+        updatePaySelection();
+      });
+      // update on change (keyboard navigation)
+      input.addEventListener('change', updatePaySelection);
+    });
+    // init
+    updatePaySelection();
+  }
+
   /* ── Photo preview (adhesion.php) ── */
   const photoInput = document.getElementById('photoInput');
   const photoPreview = document.getElementById('photoPreview');
@@ -162,6 +188,85 @@ document.addEventListener('DOMContentLoaded', () => {
       setTimeout(() => alert.remove(), 500);
     }, 5000);
   });
+
+  /* ── Download contact modal (documents.php) ── */
+  const downloadModal = document.getElementById('downloadModal');
+  if (downloadModal) {
+    const downloadButtons = document.querySelectorAll('.download-document');
+    const downloadDocIdInput = document.getElementById('download_doc_id');
+    const downloadTitle = downloadModal.querySelector('.modal-head h3');
+    const downloadForm = document.getElementById('downloadContactForm');
+    const downloadFormMessage = document.getElementById('downloadFormMessage');
+
+    const openModal = (title, id) => {
+      if (!downloadModal || !downloadDocIdInput) return;
+      downloadDocIdInput.value = id;
+      if (downloadTitle) {
+        downloadTitle.textContent = `Contact requis pour télécharger « ${title} »`;
+      }
+      downloadFormMessage.style.display = 'none';
+      downloadFormMessage.textContent = '';
+      downloadModal.classList.add('open');
+      downloadModal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    };
+
+    const closeModal = () => {
+      if (!downloadModal) return;
+      downloadModal.classList.remove('open');
+      downloadModal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    };
+
+    downloadButtons.forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.preventDefault();
+        openModal(btn.dataset.docTitle, btn.dataset.docId);
+      });
+    });
+
+    downloadModal.querySelectorAll('.modal-close').forEach(btn => {
+      btn.addEventListener('click', closeModal);
+    });
+
+    downloadModal.addEventListener('click', e => {
+      if (e.target === downloadModal) closeModal();
+    });
+
+    if (downloadForm) {
+      downloadForm.addEventListener('submit', async e => {
+        e.preventDefault();
+        if (!downloadForm.checkValidity()) {
+          downloadForm.reportValidity();
+          return;
+        }
+        const formData = new FormData(downloadForm);
+        try {
+          const res = await fetch(downloadForm.action, {
+            method: 'POST',
+            body: formData,
+            headers: { 'Accept': 'application/json' }
+          });
+          const data = await res.json();
+          if (!data.success) {
+            downloadFormMessage.textContent = data.error || 'Erreur lors de l\'envoi.';
+            downloadFormMessage.style.display = 'block';
+            return;
+          }
+          if (data.downloadUrl) {
+            closeModal();
+            window.location.href = data.downloadUrl;
+            return;
+          }
+          closeModal();
+          alert(data.message || 'Message envoyé.');
+        } catch (err) {
+          downloadFormMessage.textContent = 'Erreur de connexion. Réessayez.';
+          downloadFormMessage.style.display = 'block';
+        }
+      });
+    }
+  }
 
   /* ── Vérification membre (verification.php) ── */
   const verifForm = document.getElementById('verifForm');

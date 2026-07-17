@@ -44,7 +44,7 @@
         <h5>Contact</h5>
         <p>📧 <a href="mailto:contact@jlm.sn">contact@jlm.sn</a></p>
         <p>📞 <a href="tel:+221773004862">+221 77 300 48 62</a></p>
-        <div style="margin-top:20px;padding-top:16px;border-top:1px solid rgba(200,150,44,.15)">
+        <div class="footer-contact-meta">
           <p style="font-size:.72rem;color:rgba(255,255,255,.35);margin-bottom:8px;letter-spacing:.05em;text-transform:uppercase">Développé par</p>
           <a href="https://semtec.sn" target="_blank">
             <img src="<?= SITE_URL ?>/assets/img/logo_mns.jpeg" alt="Nationalistes du Sénégal"
@@ -59,10 +59,10 @@
 
     <div class="footer-bottom">
       <span>© <?= date('Y') ?> JëL Liñu Moom — Les Nationalistes. Tous droits réservés.</span>
-      <div style="display:flex;align-items:center;gap:16px">
+      <div class="footer-links">
         <a href="<?= SITE_URL ?>/admin/">Espace Admin</a>
-        <span style="opacity:.3">|</span>
-        <a href="#" target="_blank" style="font-size:.75rem;opacity:.5">Site créé par BUDiSN</a>
+        <span class="footer-divider">|</span>
+        <a href="#" target="_blank" class="footer-credit-link">Site créé par BUDiSN</a>
       </div>
     </div>
   </div>

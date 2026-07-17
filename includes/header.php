@@ -1,6 +1,7 @@
 <?php
 // includes/header.php
 $currentPage = basename($_SERVER['PHP_SELF'], '.php');
+$bodyClass = $currentPage === 'index' ? 'homepage' : '';
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -12,7 +13,7 @@ $currentPage = basename($_SERVER['PHP_SELF'], '.php');
   <link rel="icon" href="<?= SITE_URL ?>/assets/img/favicon.png" type="image/png">
   <link rel="stylesheet" href="<?= SITE_URL ?>/assets/css/style.css">
 </head>
-<body>
+<body<?= $bodyClass ? ' class="' . $bodyClass . '"' : '' ?> >
 
 <nav class="navbar">
   <div class="container">

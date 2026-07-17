@@ -14,53 +14,31 @@ include __DIR__ . '/includes/header.php';
     <div class="hero-inner">
 
       <div class="hero-content">
-        <div class="hero-badge anim-up">
-          <span class="badge badge-gold">🇸🇳 Parti politique · Sénégal</span>
+        <div class="hero-logo-badge">
+          <img src="<?= SITE_URL ?>/assets/img/logo_mns.jpeg" alt="Logo Jël Liñu Moom">
         </div>
+        <span class="hero-label">LES NATIONALISTES</span>
+        <h1 class="hero-title">JëL Liñu Moom</h1>
+        <!--h1 class="hero-title">JËL LIÑU MOOM</h1-->
+        <p class="hero-text">BÈGG RÈEW MI BÈGG WA RÈEW MI</p>
 
-        <h1 class="hero-title anim-up anim-delay-1">
-          Jël Liñu Moom
-          <em>Les Nationalistes</em>
-        </h1>
-
-        <p class="hero-sub anim-up anim-delay-2">
-          Bëgg Réew mi, Bëgg wa Réew mi — Pour un Sénégal souverain,
-          digne, juste et maître de son destin.
-        </p>
-
-        <div class="hero-actions anim-up anim-delay-3">
+        <div class="hero-actions anim-up anim-delay-2">
           <a href="<?= SITE_URL ?>/adhesion.php" class="btn btn-gold btn-lg">Adhérer au Parti</a>
-          <a href="<?= SITE_URL ?>/apropos.php"  class="btn btn-outline-white">Découvrir notre vision</a>
-          <a href="<?= SITE_URL ?>/don.php"       class="btn btn-outline-white">Faire un don</a>
+          <a href="<?= SITE_URL ?>/don.php" class="btn btn-outline">Faire un don</a>
         </div>
 
-        <div class="hero-stats anim-up">
-          <div class="stat-item">
-            <div class="stat-num" data-target="14"><?= $stats['regions'] ?></div>
-            <div class="stat-label">Régions</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-num" data-target="46"><?= $stats['departements'] ?></div>
-            <div class="stat-label">Départements</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-num" data-target="<?= $stats['partisans'] ?>"><?= $stats['partisans'] ?></div>
-            <div class="stat-label">Partisans inscrits</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-num" data-target="3"><?= $stats['continents'] ?></div>
-            <div class="stat-label">Continents</div>
-          </div>
+        <div class="hero-note anim-up anim-delay-3">
+          <span>Rejoignez le parti pour bâtir une Nation libre, forte et solidaire.</span>
         </div>
       </div>
 
-      <div class="hero-card anim-up anim-delay-2">
-        <img src="<?= SITE_URL ?>/assets/img/tahirou_sarr.jpg"
-             alt="Tahirou Sarr" class="hero-card-img"
-             onerror="this.style.display='none'">
-        <h4>Tahirou Sarr</h4>
-        <p>Secrétaire Général</p>
-        <div class="hero-card-role">JëL Liñu Moom</div>
+      <div class="hero-visual anim-up anim-delay-2">
+        <div class="hero-visual-bg"></div>
+        <div class="hero-photo-card">
+          <img src="<?= SITE_URL ?>/assets/img/Photo-President-Tahirou-SARR%202.png"
+               alt="Président Jël Liñu Moom" class="hero-photo"
+               onerror="this.style.display='none'">
+        </div>
       </div>
 
     </div>
@@ -75,7 +53,7 @@ include __DIR__ . '/includes/header.php';
     <div class="about-grid">
 
       <div class="about-img-wrap reveal">
-        <img src="<?= SITE_URL ?>/assets/img/tahirou_sarr.jpg"
+        <img src="<?= SITE_URL ?>/assets/img/tahirou_sarr.webp"
              alt="Tahirou Sarr — Secrétaire Général" class="about-img"
              onerror="this.style.background='var(--green-100)'">
         <div class="about-img-accent">
@@ -118,12 +96,13 @@ include __DIR__ . '/includes/header.php';
       <div class="divider-gold centered"></div>
     </div>
 
-    <div class="engage-grid reveal">
-      <div class="engage-card">
-        <div class="engage-icon">🏛️</div>
-        <h4>Souveraineté nationale</h4>
-        <p>Défendre l'indépendance intégrale du Sénégal face à toute ingérence extérieure, économique, militaire ou politique.</p>
-      </div>
+    <div class="engage-panel reveal">
+      <div class="engage-grid">
+        <div class="engage-card">
+          <div class="engage-icon">🏛️</div>
+          <h4>Souveraineté nationale</h4>
+          <p>Défendre l'indépendance intégrale du Sénégal face à toute ingérence extérieure, économique, militaire ou politique.</p>
+        </div>
       <div class="engage-card">
         <div class="engage-icon">⚖️</div>
         <h4>Justice sociale</h4>
@@ -146,6 +125,7 @@ include __DIR__ . '/includes/header.php';
       </div>
     </div>
   </div>
+</div>
 </section>
 
 <!-- ════════════════════════════════════════════
@@ -155,7 +135,7 @@ include __DIR__ . '/includes/header.php';
   <div class="container">
     <div class="section-head">
       <span class="section-label">Agir maintenant</span>
-      <h2>Rejoignez le <em>mouvement</em></h2>
+      <h2>Rejoignez le <em>parti</em></h2>
       <div class="divider-gold centered"></div>
     </div>
 

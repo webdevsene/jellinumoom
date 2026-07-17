@@ -5,6 +5,13 @@ $success = $error = '';
 if (isset($_SESSION['don_success'])) { $success = $_SESSION['don_success']; unset($_SESSION['don_success']); }
 if (isset($_SESSION['don_error']))   { $error   = $_SESSION['don_error'];   unset($_SESSION['don_error']); }
 
+if (isset($_GET['wave_success'])) {
+    $success = 'Paiement Wave confirmé. Merci pour votre soutien !';
+}
+if (isset($_GET['wave_cancel'])) {
+    $error = 'Paiement Wave annulé ou interrompu. Vous pouvez réessayer ou choisir un autre mode.';
+}
+
 // Total des dons confirmés
 try {
   $pdo = getPDO();
@@ -25,7 +32,7 @@ include __DIR__ . '/includes/header.php';
 
 <section class="section-sm">
   <div class="container">
-    <div style="display:grid;grid-template-columns:1fr 380px;gap:48px;align-items:start">
+    <div class="don-layout">
 
       <!-- Formulaire -->
       <div class="form-card reveal">
@@ -65,21 +72,21 @@ include __DIR__ . '/includes/header.php';
             <div class="form-group full">
               <label>Mode de paiement <span class="req">*</span></label>
               <div class="pay-modes" style="margin-top:8px">
-                <label>
+                <label class="pay-label">
                   <input type="radio" name="mode_paiement" class="pay-option" value="wave" id="payWave">
-                  <label for="payWave" class="pay-label"><span class="pay-icon">📱</span> Wave</label>
+                  <span class="pay-icon">📱</span> Wave
                 </label>
-                <label>
+                <label class="pay-label">
                   <input type="radio" name="mode_paiement" class="pay-option" value="orange_money" id="payOrange">
-                  <label for="payOrange" class="pay-label"><span class="pay-icon">🟠</span> Orange Money</label>
+                  <span class="pay-icon">🟠</span> Orange Money
                 </label>
-                <label>
+                <label class="pay-label">
                   <input type="radio" name="mode_paiement" class="pay-option" value="free_money" id="payFree">
-                  <label for="payFree" class="pay-label"><span class="pay-icon">🔵</span> Free Money</label>
+                  <span class="pay-icon">🔵</span> Free Money
                 </label>
-                <label>
+                <label class="pay-label">
                   <input type="radio" name="mode_paiement" class="pay-option" value="virement" id="payVirement">
-                  <label for="payVirement" class="pay-label"><span class="pay-icon">🏦</span> Virement bancaire</label>
+                  <span class="pay-icon">🏦</span> Virement bancaire
                 </label>
               </div>
             </div>

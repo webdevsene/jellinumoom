@@ -122,4 +122,4 @@ Générer le hash PHP : `echo password_hash('nouveau_mdp', PASSWORD_DEFAULT);`
 ---
 
 ## ❓ Support
-Développé par Gorgui Diagne — Expert Digitalisation & Odoo
+Développé par BuDSN — Expert Digitalisation

@@ -75,6 +75,12 @@ try {
               <span class="nav-badge"><?= $pendingDons ?></span>
             <?php endif; ?>
           </a>
+        </div>
+        <div class="nav-item">
+          <a href="<?= SITE_URL ?>/admin/documents.php" class="<?= $currentAdmin==='documents' ? 'active' : '' ?>">
+            <span class="nav-icon">📄</span> Documents
+          </a>
+        </div>
         <div class="nav-item">
   <a href="<?= SITE_URL ?>/admin/generer-carte.php">
     <span class="nav-icon">🪪</span> Paiements & Cartes
