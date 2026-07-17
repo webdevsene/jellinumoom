@@ -1,0 +1,33 @@
+# Environment / secrets
+.env
+.env.*
+config.php
+config.prod.php
+
+# Dependencies
+node_modules/
+vendor/
+
+# Runtime / local data
+uploads/
+*.log
+*.cache
+*.tmp
+*.temp
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE / editor
+.vscode/
+.idea/
+.qodo/
+
+# Build artifacts
+/dist/
+/build/
+
+# Sql database files to ignore
+*.sql
+
