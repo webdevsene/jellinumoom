@@ -2,7 +2,7 @@
 .env
 .env.*
 config.php
-config.prod.php
+config.prod.simple.php
 
 # Dependencies
 node_modules/
