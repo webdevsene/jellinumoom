@@ -46,6 +46,44 @@ include __DIR__ . '/includes/header.php';
 </section>
 
 <!-- ════════════════════════════════════════════
+     INSIGHTS
+═════════════════════════════════════════════ -->
+<section class="insights" aria-labelledby="insights-title">
+  <div class="container">
+    <div class="insights-panel reveal">
+      <div class="insights-heading">
+        <span class="insights-kicker">Notre impact</span>
+        <h2 id="insights-title">Une mobilisation qui <em>grandit</em></h2>
+        <p>Une organisation nationale, portée par l'engagement de nos militants.</p>
+      </div>
+
+      <div class="insights-grid">
+        <article class="insight-card insight-card-featured">
+          <strong><?= number_format($stats['partisans'], 0, ',', ' ') ?></strong>
+          <span>Militants actifs</span>
+          <small>Engagés pour la souveraineté du Sénégal.</small>
+        </article>
+        <article class="insight-card">
+          <strong><?= $stats['regions'] ?></strong>
+          <span>Régions</span>
+          <small>Une présence qui couvre le territoire national.</small>
+        </article>
+        <article class="insight-card">
+          <strong><?= $stats['departements'] ?></strong>
+          <span>Départements</span>
+          <small>Des relais locaux au plus près des citoyens.</small>
+        </article>
+        <article class="insight-card">
+          <strong><?= $stats['continents'] ?></strong>
+          <span>Continents</span>
+          <small>Une diaspora mobilisée autour du projet national.</small>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
      QUI SOMMES-NOUS
 ═════════════════════════════════════════════ -->
 <section class="section">
