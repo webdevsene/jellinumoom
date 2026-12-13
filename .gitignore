@@ -3,6 +3,7 @@
 .env.*
 config.php
 config.prod.sample.php
+index.php.back
 
 # Dependencies
 node_modules/

@@ -1,205 +1,388 @@
-<?php
-require_once __DIR__ . '/config.php';
-$stats = getStats();
-$pageTitle = 'Accueil';
-$pageDesc  = 'JëL Liñu Moom — Pour un Sénégal souverain, digne, juste et maître de son destin.';
-include __DIR__ . '/includes/header.php';
-?>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JËL LIÑU MOOM — Bientôt disponible</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --green-deep:#056B36;
+  --green-mid:#034a26;
+  --green-bright:#056B36;
+  --green-light:#80AC4B;
+  --gold:#90bd58;
+  --white:#deeece;
+  --text-soft:rgba(255,255,255,0.72);
+}
+html,body{height:100%;font-family:'Inter',sans-serif}
+body{
+  min-height:100vh;
+  background:var(--green-deep);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:2rem 1.5rem;
+  position:relative;
+  overflow:hidden;
+}
 
-<!-- ════════════════════════════════════════════
-     HERO
-═════════════════════════════════════════════ -->
-<section class="hero">
-  <div class="container">
-    <div class="hero-inner">
+/* Fond texture géométrique subtile */
+body::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(42,138,87,0.18) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(42,138,87,0.12) 0%, transparent 50%),
+    radial-gradient(circle at 60% 10%, rgba(200,168,75,0.06) 0%, transparent 40%);
+  pointer-events:none;
+}
 
-      <div class="hero-content">
-        <div class="hero-logo-badge">
-          <img src="<?= SITE_URL ?>/assets/img/logo_mns.jpeg" alt="Logo Jël Liñu Moom">
-        </div>
-        <span class="hero-label">LES NATIONALISTES</span>
-        <h1 class="hero-title">JëL Liñu Moom</h1>
-        <!--h1 class="hero-title">JËL LIÑU MOOM</h1-->
-        <p class="hero-text">BÈGG RÈEW MI BÈGG WA RÈEW MI</p>
+/* Motif de lignes subtil */
+body::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background-image:repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 40px,
+    rgba(255,255,255,0.015) 40px,
+    rgba(255,255,255,0.015) 41px
+  );
+  pointer-events:none;
+}
 
-        <div class="hero-actions anim-up anim-delay-2">
-          <a href="<?= SITE_URL ?>/adhesion.php" class="btn btn-gold btn-lg">Adhérer au Parti</a>
-          <a href="<?= SITE_URL ?>/don.php" class="btn btn-outline">Faire un don</a>
-        </div>
+.container{
+  position:relative;
+  z-index:1;
+  text-align:center;
+  max-width:620px;
+  width:100%;
+}
 
-        <div class="hero-note anim-up anim-delay-3">
-          <span>Rejoignez le parti pour bâtir une Nation libre, forte et solidaire.</span>
-        </div>
-      </div>
+/* Logo / identité */
+.logo-wrap{
+  display:inline-flex;
+  align-items:center;
+  gap:14px;
+  margin-bottom:3rem;
+  padding:14px 24px;
+  border:1px solid rgba(255,255,255,0.12);
+  border-radius:12px;
+  background:rgba(255,255,255,0.04);
+}
+.logo-icon{
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  background:var(--green-bright);
+  border:2px solid var(--gold);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:18px;
+  color:var(--white);
+  font-weight:700;
+  letter-spacing:-0.5px;
+  flex-shrink:0;
+}
+.logo-text{
+  text-align:left;
+}
+.logo-name{
+  font-size:13px;
+  font-weight:600;
+  color:var(--white);
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+}
+.logo-sub{
+  font-size:11px;
+  color:var(--gold);
+  margin-top:2px;
+  letter-spacing:0.04em;
+}
 
-      <div class="hero-visual anim-up anim-delay-2">
-        <div class="hero-visual-bg"></div>
-        <div class="hero-photo-card">
-          <img src="<?= SITE_URL ?>/assets/img/Photo-President-Tahirou-SARR%202.png"
-               alt="Président Jël Liñu Moom" class="hero-photo"
-               onerror="this.style.display='none'">
-        </div>
-      </div>
+/* Titre principal */
+.headline{
+  font-family:'Playfair Display',Georgia,serif;
+  font-size:clamp(2.4rem, 6vw, 3.6rem);
+  font-weight:700;
+  color:var(--white);
+  line-height:1.12;
+  margin-bottom:1.25rem;
+  letter-spacing:-0.02em;
+}
+.headline span{
+  color:var(--gold);
+}
 
-    </div>
-  </div>
-</section>
+.subline{
+  font-size:1.05rem;
+  color:var(--text-soft);
+  line-height:1.65;
+  margin-bottom:2.75rem;
+  font-weight:300;
+  max-width:480px;
+  margin-left:auto;
+  margin-right:auto;
+}
 
-<!-- ════════════════════════════════════════════
-     INSIGHTS
-═════════════════════════════════════════════ -->
-<section class="insights" aria-labelledby="insights-title">
-  <div class="container">
-    <div class="insights-panel reveal">
-      <div class="insights-heading">
-        <span class="insights-kicker">Notre impact</span>
-        <h2 id="insights-title">Une mobilisation qui <em>grandit</em></h2>
-        <p>Une organisation nationale, portée par l'engagement de nos militants.</p>
-      </div>
+/* Ligne décorative dorée */
+.divider{
+  width:48px;
+  height:2px;
+  background:var(--gold);
+  margin:0 auto 2.75rem;
+  border-radius:2px;
+}
 
-      <div class="insights-grid">
-        <article class="insight-card insight-card-featured">
-          <strong><?= number_format($stats['partisans'], 0, ',', ' ') ?></strong>
-          <span>Militants actifs</span>
-          <small>Engagés pour la souveraineté du Sénégal.</small>
-        </article>
-        <article class="insight-card">
-          <strong><?= $stats['regions'] ?></strong>
-          <span>Régions</span>
-          <small>Une présence qui couvre le territoire national.</small>
-        </article>
-        <article class="insight-card">
-          <strong><?= $stats['departements'] ?></strong>
-          <span>Départements</span>
-          <small>Des relais locaux au plus près des citoyens.</small>
-        </article>
-        <article class="insight-card">
-          <strong><?= $stats['continents'] ?></strong>
-          <span>Continents</span>
-          <small>Une diaspora mobilisée autour du projet national.</small>
-        </article>
-      </div>
-    </div>
-  </div>
-</section>
+/* Compte à rebours */
+.countdown{
+  display:flex;
+  gap:1.5rem;
+  justify-content:center;
+  margin-bottom:3rem;
+  flex-wrap:wrap;
+}
+.cd-item{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  min-width:72px;
+}
+.cd-num{
+  font-family:'Playfair Display',serif;
+  font-size:2.8rem;
+  font-weight:700;
+  color:var(--white);
+  line-height:1;
+  min-width:60px;
+  text-align:center;
+}
+.cd-sep{
+  font-family:'Playfair Display',serif;
+  font-size:2.2rem;
+  color:var(--gold);
+  line-height:1;
+  padding-top:2px;
+  opacity:0.6;
+  animation:blink 1s step-end infinite;
+}
+@keyframes blink{0%,100%{opacity:0.6}50%{opacity:0.1}}
+.cd-label{
+  font-size:10px;
+  color:var(--gold);
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  margin-top:6px;
+  font-weight:500;
+}
 
-<!-- ════════════════════════════════════════════
-     QUI SOMMES-NOUS
-═════════════════════════════════════════════ -->
-<section class="section">
-  <div class="container">
-    <div class="about-grid">
+/* Formulaire e-mail */
+.form-wrap{
+  margin-bottom:2.5rem;
+}
+.form-label{
+  font-size:13px;
+  color:var(--text-soft);
+  margin-bottom:12px;
+  display:block;
+}
+.form-row{
+  display:flex;
+  gap:10px;
+  max-width:420px;
+  margin:0 auto;
+}
+.form-input{
+  flex:1;
+  padding:13px 16px;
+  border-radius:8px;
+  border:1px solid rgba(255,255,255,0.15);
+  background:rgba(255,255,255,0.08);
+  color:var(--white);
+  font-size:14px;
+  font-family:'Inter',sans-serif;
+  outline:none;
+  transition:border-color 0.2s;
+}
+.form-input::placeholder{color:rgba(255,255,255,0.35)}
+.form-input:focus{border-color:var(--gold)}
+.form-btn{
+  padding:13px 20px;
+  border-radius:8px;
+  border:none;
+  background:var(--gold);
+  color:var(--green-deep);
+  font-size:13px;
+  font-weight:600;
+  cursor:pointer;
+  font-family:'Inter',sans-serif;
+  white-space:nowrap;
+  transition:opacity 0.2s,transform 0.1s;
+  letter-spacing:0.02em;
+}
+.form-btn:hover{opacity:0.88}
+.form-btn:active{transform:scale(0.97)}
+.form-success{
+  display:none;
+  font-size:13px;
+  color:#6EE7B7;
+  margin-top:10px;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+}
+.form-success.show{display:flex}
 
-      <div class="about-img-wrap reveal">
-        <img src="<?= SITE_URL ?>/assets/img/tahirou_sarr.webp"
-             alt="Tahirou Sarr — Secrétaire Général" class="about-img"
-             onerror="this.style.background='var(--green-100)'">
-        <div class="about-img-accent">
-          <strong>JLM</strong>
-          <span>Secrétaire Général</span>
-        </div>
-      </div>
+/* Réseaux sociaux */
+.social-wrap{
+  display:flex;
+  gap:14px;
+  justify-content:center;
+  margin-bottom:3rem;
+}
+.social-link{
+  width:40px;
+  height:40px;
+  border-radius:8px;
+  border:1px solid rgba(255,255,255,0.14);
+  background:rgba(255,255,255,0.05);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-decoration:none;
+  transition:border-color 0.2s,background 0.2s;
+}
+.social-link:hover{border-color:var(--gold);background:rgba(200,168,75,0.1)}
+.social-link svg{width:18px;height:18px;fill:var(--text-soft)}
+.social-link:hover svg{fill:var(--gold)}
 
-      <div class="about-content reveal">
-        <span class="section-label">Qui sommes-nous</span>
-        <h2>Un parti au service de la <em>Nation sénégalaise</em></h2>
-        <div class="divider-gold"></div>
+/* Footer */
+.footer{
+  font-size:12px;
+  color:rgba(255,255,255,0.28);
+  letter-spacing:0.03em;
+}
+.footer a{color:rgba(255,255,255,0.4);text-decoration:none}
+.footer a:hover{color:var(--gold)}
 
-        <p>JËL LIÑU MOOM est un parti engagé pour la <strong>souveraineté intégrale</strong> du peuple sénégalais. Notre combat repose sur une conviction forte : la liberté politique d'une Nation ne peut être réelle sans dignité citoyenne, sans maîtrise de ses choix, sans justice sociale et sans indépendance dans l'organisation de son avenir.</p>
+/* Barre de progression en haut */
+.progress-bar{
+  position:fixed;
+  top:0;left:0;right:0;
+  height:3px;
+  background:rgba(255,255,255,0.08);
+  z-index:10;
+}
+.progress-fill{
+  height:100%;
+  background:linear-gradient(90deg,var(--green-bright),var(--gold));
+  border-radius:0 2px 2px 0;
+  transition:width 1s linear;
+}
 
-        <p>Notre projet s'inscrit dans une <strong>vision républicaine exigeante</strong>, fondée sur la primauté de l'intérêt général, le respect de la volonté populaire, l'unité nationale et la responsabilité civique.</p>
+@media(max-width:480px){
+  .logo-wrap{gap:10px;padding:12px 18px}
+  .form-row{flex-direction:column}
+  .form-btn{width:100%}
+  .countdown{gap:1rem}
+  .cd-num{font-size:2.2rem}
+}
+</style>
+</head>
+<body>
 
-        <blockquote class="about-quote">
-          "La souveraineté d'un peuple ne se négocie pas — elle se conquiert par l'engagement de chacun et la force d'une organisation unie."
-        </blockquote>
-
-        <div class="about-actions">
-          <a href="<?= SITE_URL ?>/apropos.php"  class="btn btn-primary">Notre vision complète</a>
-          <a href="<?= SITE_URL ?>/adhesion.php" class="btn btn-outline">Devenir membre</a>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ════════════════════════════════════════════
-     ENGAGEMENTS
-═════════════════════════════════════════════ -->
-<section class="section engagements">
-  <div class="container">
-    <div class="section-head">
-      <span class="section-label" style="color:var(--gold-300)">Nos engagements fondamentaux</span>
-      <h2 style="color:var(--white)">Ce pour quoi nous <em>nous battons</em></h2>
-      <div class="divider-gold centered"></div>
-    </div>
-
-    <div class="engage-panel reveal">
-      <div class="engage-grid">
-        <div class="engage-card">
-          <div class="engage-icon">🏛️</div>
-          <h4>Souveraineté nationale</h4>
-          <p>Défendre l'indépendance intégrale du Sénégal face à toute ingérence extérieure, économique, militaire ou politique.</p>
-        </div>
-      <div class="engage-card">
-        <div class="engage-icon">⚖️</div>
-        <h4>Justice sociale</h4>
-        <p>Promouvoir l'équité et la redistribution juste des richesses nationales au profit de tous les Sénégalais.</p>
-      </div>
-      <div class="engage-card">
-        <div class="engage-icon">🗳️</div>
-        <h4>État et citoyenneté</h4>
-        <p>Renforcer les institutions républicaines et former des citoyens responsables, conscients de leurs droits et devoirs.</p>
-      </div>
-      <div class="engage-card">
-        <div class="engage-icon">📚</div>
-        <h4>Formation militante</h4>
-        <p>Développer des cadres disciplinés, loyaux et idéologiquement formés, capables de porter le projet national.</p>
-      </div>
-      <div class="engage-card">
-        <div class="engage-icon">🌍</div>
-        <h4>Diaspora stratégique</h4>
-        <p>Mobiliser les compétences, les ressources et l'énergie de la diaspora comme levier de développement national.</p>
-      </div>
-    </div>
-  </div>
+<div class="progress-bar">
+  <div class="progress-fill" id="prog" style="width:0%"></div>
 </div>
-</section>
 
-<!-- ════════════════════════════════════════════
-     ACTIONS RAPIDES
-═════════════════════════════════════════════ -->
-<section class="section quick-actions">
-  <div class="container">
-    <div class="section-head">
-      <span class="section-label">Agir maintenant</span>
-      <h2>Rejoignez le <em>parti</em></h2>
-      <div class="divider-gold centered"></div>
-    </div>
+<div class="container">
 
-    <div class="actions-grid reveal">
-      <a href="<?= SITE_URL ?>/adhesion.php" class="action-card">
-        <div class="action-icon">✊</div>
-        <h4>Adhérer</h4>
-        <p>Rejoindre le Parti et recevoir votre carte de membre officielle.</p>
-      </a>
-      <a href="<?= SITE_URL ?>/don.php" class="action-card">
-        <div class="action-icon">💚</div>
-        <h4>Faire un don</h4>
-        <p>Soutenir financièrement le Parti et ses actions sur le terrain.</p>
-      </a>
-      <a href="<?= SITE_URL ?>/documents.php" class="action-card">
-        <div class="action-icon">📄</div>
-        <h4>Documents</h4>
-        <p>Consulter les textes officiels, l'idéologie et la stratégie du Parti.</p>
-      </a>
-      <a href="<?= SITE_URL ?>/contact.php" class="action-card">
-        <div class="action-icon">✉️</div>
-        <h4>Écrire au Président</h4>
-        <p>Prendre contact directement avec la direction du Parti.</p>
-      </a>
+  <div class="logo-wrap">
+    <div class="logo-icon">JLM</div>
+    <div class="logo-text">
+      <div class="logo-name">JËL LIÑU MOOM</div>
+      <div class="logo-sub">LES NATIONALISTES · BÉGG RÉEW MI, BÉGG WA RÉEW MI</div>
     </div>
   </div>
-</section>
 
-<?php include __DIR__ . '/includes/footer.php'; ?>
+  <h1 class="headline">
+    Notre site arrive<br><span>très bientôt</span>
+  </h1>
+
+  <!--p class="subline">
+    Nous préparons quelque chose de grand pour le Sénégal.<br>
+    Restez connectés — le lancement approche.
+  </p-->
+
+  <div class="divider"></div>
+
+
+
+
+  <div class="footer">
+    © 2026 PARTI JËL LIÑU MOOM — LES NATIONALISTES ·
+    <a href="mailto:jellinumoom@gmail.com">jellinumoom@gmail.com</a>
+  </div>
+
+</div>
+
+<script>
+// Date de lancement — modifiez ici (YYYY, MM-1, JJ)
+const LAUNCH = new Date(2026, 10, 1, 0, 0, 0);
+const TOTAL  = LAUNCH - new Date('2026-01-01');
+
+function pad(n){return String(n).padStart(2,'0')}
+
+function tick(){
+  const now  = new Date();
+  const diff = LAUNCH - now;
+  if(diff <= 0){
+    document.getElementById('cd-j').textContent='00';
+    document.getElementById('cd-h').textContent='00';
+    document.getElementById('cd-m').textContent='00';
+    document.getElementById('cd-s').textContent='00';
+    document.getElementById('prog').style.width='100%';
+    return;
+  }
+  const j = Math.floor(diff/86400000);
+  const h = Math.floor((diff%86400000)/3600000);
+  const m = Math.floor((diff%3600000)/60000);
+  const s = Math.floor((diff%60000)/1000);
+  document.getElementById('cd-j').textContent=pad(j);
+  document.getElementById('cd-h').textContent=pad(h);
+  document.getElementById('cd-m').textContent=pad(m);
+  document.getElementById('cd-s').textContent=pad(s);
+
+  // Barre de progression
+  const elapsed = TOTAL - diff;
+  const pct = Math.min(100, Math.max(0, (elapsed/TOTAL)*100));
+  document.getElementById('prog').style.width=pct.toFixed(2)+'%';
+}
+
+tick();
+setInterval(tick, 1000);
+
+function subscribe(){
+  const v = document.getElementById('email-input').value.trim();
+  if(!v || !v.includes('@')){
+    document.getElementById('email-input').focus();
+    document.getElementById('email-input').style.borderColor='rgba(239,68,68,0.6)';
+    setTimeout(()=>document.getElementById('email-input').style.borderColor='',1800);
+    return;
+  }
+  // Ici : brancher votre API ou service e-mail
+  document.getElementById('form-success').classList.add('show');
+  document.getElementById('email-input').value='';
+}
+</script>
+</body>
+</html>
+
+
